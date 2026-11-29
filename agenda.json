@@ -2,7 +2,7 @@
   "formato": "agendatcc",
   "schema": 1,
   "nome": "Agenda de TCC",
-  "salvoEm": 1795917082913,
+  "salvoEm": 1795984644827,
   "config": {
     "titulo": "AGENDA DE DEFESAS",
     "subtitulo": "",
@@ -314,7 +314,7 @@
       "fases": [
         "TCC1"
       ],
-      "titulo": "Aprimoramento de Algoritmos de Escalonamento de Entrada e Saída no Kernel do Linux para Operações de Leitura e Gravação com Vários Processos",
+      "titulo": "Avaliação do Escalonador de Entrada e Saída ADIOS no Kernel Linux sob Cargas Concorrentes de Leitura e Escrita",
       "data": "30/11/2026",
       "inicio": "09:30",
       "duracao": 40,
@@ -572,9 +572,9 @@
   ],
   "log": [
     {
-      "ts": 1795917072443,
-      "tipo": "professor",
-      "texto": "Professor «Leonardo Rezende Costa» atualizado."
+      "ts": 1795984641775,
+      "tipo": "defesa",
+      "texto": "Defesa de «Pedro Lucas Moreira Pinto» (TCC1) em 30/11/2026 às 09:30 por 40 min."
     }
   ]
 }
