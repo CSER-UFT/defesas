@@ -709,10 +709,10 @@ $("aRemover").onclick = () => { const a = aluno(editAlunoId); if (!confirm("Remo
 // Professores e indisponibilidades
 function telaProfessores(p) {
   const t = document.createElement("table"); t.className = "lista"; p.append(t);
-  const cab = document.createElement("tr"); ["Nome", "Nome curto", "Nome na postagem", "Tratamento", "Titulação", editando ? "Ações" : ""].forEach(x => { if (x !== "" || editando) { const th = document.createElement("th"); th.textContent = x; cab.append(th); } }); t.append(cab);
+  const cab = document.createElement("tr"); ["Nome", "Nome curto", "Tratamento", "Titulação", editando ? "Ações" : ""].forEach(x => { if (x !== "" || editando) { const th = document.createElement("th"); th.textContent = x; cab.append(th); } }); t.append(cab);
   porNome(data.professores).forEach(pr => {
     const tr = document.createElement("tr");
-    [pr.nome, pr.curto, pr.publico || ""].forEach(x => { const td = document.createElement("td"); td.textContent = x; tr.append(td); });
+    [pr.nome, pr.curto].forEach(x => { const td = document.createElement("td"); td.textContent = x; tr.append(td); });
     [["trat", TRATAMENTOS], ["grau", TITULACOES]].forEach(par => {
       const td = document.createElement("td");
       if (editando) {
@@ -726,7 +726,7 @@ function telaProfessores(p) {
     });
     if (editando) {
       const td = document.createElement("td");
-      const e = document.createElement("button"); e.textContent = "Renomear"; e.onclick = () => { const n = prompt("Nome completo", pr.nome); if (!n) return; const c = prompt("Nome curto", pr.curto) || n; const pb = prompt("Nome na postagem (deixe vazio para usar o nome completo)", pr.publico || ""); pr.nome = n.trim(); pr.curto = c.trim(); if (pb && pb.trim()) pr.publico = pb.trim(); else delete pr.publico; reg("professor", "Professor «" + pr.nome + "» atualizado."); desenhar(); };
+      const e = document.createElement("button"); e.textContent = "Renomear"; e.onclick = () => { const n = prompt("Nome completo", pr.nome); if (!n) return; const c = prompt("Nome curto", pr.curto) || n; pr.nome = n.trim(); pr.curto = c.trim(); reg("professor", "Professor «" + pr.nome + "» atualizado."); desenhar(); };
       const r = document.createElement("button"); r.textContent = "Remover"; r.className = "perigo"; r.onclick = () => {
         const usado = data.defesas.some(d => d.bancaIds.includes(pr.id)) || data.alunos.some(a => a.orientadorId === pr.id || a.coorientadorId === pr.id);
         if (usado) { $("status").textContent = pr.nome + " está em bancas ou é orientador ou coorientador; remova esses vínculos antes."; return; }
@@ -973,8 +973,7 @@ function infoCard(d) {
     orientador: o ? o.nome : "", coorientador: co ? co.nome : "",
     data: dt.getDate() + " de " + MESES[dt.getMonth()] + " às " + h + "h" + (m ? pad(m) : ""),
     local: sala ? sala.nome + (sala.link && rotuloLink(sala.link) === "Entrar na videoconferência" ? ": " + sala.link.replace(/^https?:\/\//, "") : "") : "A definir",
-    ...etapaCard(d, al, dt),
-    orientadorCurto: o ? (o.curto || o.nome) : "", coorientadorCurto: co ? (co.curto || co.nome) : ""
+    ...etapaCard(d, al, dt)
   };
 }
 // campos de etapa usados como decoração nos modelos de card (cards.js)
@@ -1148,7 +1147,7 @@ function nomeAlunoPost(n) {
   return n.toLowerCase().split(/\s+/).map((w, i) => i && ["da", "das", "de", "do", "dos", "e"].includes(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 }
 function feminino(p) { return !!p && /ª/.test((p.trat || "") + (p.grau || "")); }
-function nomePost(p) { return p ? [p.trat, p.grau, p.publico || p.nome].filter(Boolean).join(" ") : "?"; }
+function nomePost(p) { return p ? [p.trat, p.grau, p.nome].filter(Boolean).join(" ") : "?"; }
 function hashtag(t) {
   const sem = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 ]+/g, " ").trim();
   return "#" + sem.split(/\s+/).map(w => /^[A-Z0-9]+$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join("");
@@ -1220,10 +1219,10 @@ function textoPostagem(d) {
   L.push(tags.join(" "));
   return L.join("\n");
 }
-// desenha uma defesa num modelo; os modelos novos usam os nomes curtos dos professores, como nos cards em LaTeX
+// desenha uma defesa num modelo, sempre com os nomes completos dos professores
 function desenharModelo(cv, m, paleta, info) {
   if (m === "python") desenharCard(cv, info, PALETAS[paleta || paletaAleatoria(null)]);
-  else CARDS.desenhar(cv, m, Object.assign({}, info, { orientador: info.orientadorCurto, coorientador: info.coorientadorCurto }));
+  else CARDS.desenhar(cv, m, info);
 }
 // ZIP com o card de cada defesa do período; os modelos são embaralhados para não se repetirem
 // enquanto houver modelos sobrando, e o card Python recebe uma paleta sorteada
