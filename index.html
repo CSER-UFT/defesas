@@ -1255,6 +1255,7 @@ async function abrirCard(d) {
   $("cdModelo").value = modeloAleatorio(null);
   const cl = $("cdLinks"); cl.textContent = ""; cl.append(...anchors(d, "bt")); cl.classList.toggle("oculto", !cl.childNodes.length);
   $("cdZip").classList.toggle("oculto", ehPos(aluno(d.alunoId)));
+  $("cdZip").textContent = !filtroProf ? "Atas e fichas (ZIP de PDFs)" : (aluno(d.alunoId) || {}).orientadorId === filtroProf ? "Ata e ficha (PDF)" : "Ficha de avaliação (PDF)";
   $("cdTipoTexto").value = "anuncio"; $("cdTexto").value = textoCard(d);
   redesenharCard(); $("dlgCard").showModal();
 }
@@ -1622,6 +1623,16 @@ async function gerarZip(ds, rotulo) {
       for (const id of membros(d)) { const p = prof(id); arqs.push({ nome: base + "_ficha_" + slug(p.nome) + ".pdf", dados: await montarFichaPdf(d, p) }); }
     }
     if (!arqs.length) { $("status").textContent = nomeProf(filtroProf) + " não está na banca de nenhuma dessas defesas, então não há ficha a gerar."; return; }
+    // agenda de um professor e uma única defesa: poucos PDFs (ficha e, se orientador, ata), baixados direto
+    if (filtroProf && ds.length === 1) {
+      for (const f of arqs) {
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([f.dados], { type: "application/pdf" }));
+        a.download = f.nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        await new Promise(r => setTimeout(r, 400));
+      }
+      $("status").textContent = arqs.length + " PDF(s) baixado(s): " + arqs.map(f => f.nome).join(", ") + "." + (faltam.length ? " Sem tratamento ou titulação: " + faltam.join(", ") + " (cadastre na aba Professores)." : "");
+      return;
+    }
     const a = document.createElement("a"); a.href = URL.createObjectURL(criarZip(arqs));
     a.download = "atas_fichas_" + (filtroProf ? slug(prof(filtroProf).nome) + "_" : "") + rotulo + ".zip"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     $("status").textContent = "ZIP gerado com " + arqs.length + " PDF(s) de " + ds.length + " defesa(s)." + (faltam.length ? " Sem tratamento ou titulação: " + faltam.join(", ") + " (cadastre na aba Professores)." : "");
