@@ -2,7 +2,7 @@
   "formato": "agendatcc",
   "schema": 1,
   "nome": "Agenda de TCC",
-  "salvoEm": 1796076642574,
+  "salvoEm": 1796129828890,
   "config": {
     "titulo": "AGENDA DE DEFESAS",
     "subtitulo": "",
@@ -80,6 +80,20 @@
       "trat": "Prof.",
       "grau": "Dr.",
       "publico": "Rafael Lima de Carvalho"
+    },
+    {
+      "id": "pmx4p8d55i92",
+      "nome": "Janio Carlos Nascimento Silva",
+      "curto": "Janio",
+      "trat": "Prof.",
+      "grau": "Dr."
+    },
+    {
+      "id": "pmx4p8vts43j",
+      "nome": "Tanilson Dias dos Santos",
+      "curto": "Tanilson",
+      "trat": "Prof.",
+      "grau": "Dr."
     }
   ],
   "salas": [
@@ -253,6 +267,14 @@
       "orientadorId": "pmx3srv25gc8",
       "coorientadorId": null,
       "faseManual": null,
+      "concluido": false
+    },
+    {
+      "id": "amx4p9l3qhig",
+      "nome": "João Vitor Reis Dias",
+      "orientadorId": "p2",
+      "coorientadorId": null,
+      "faseManual": "TCC2",
       "concluido": false
     }
   ],
@@ -557,6 +579,23 @@
         "p1"
       ],
       "pdf": "trabalhos/20261208_arthur_lima_duarte.pdf"
+    },
+    {
+      "id": "dmx4pb3ora9",
+      "alunoId": "amx4p9l3qhig",
+      "fases": [
+        "TCC2"
+      ],
+      "titulo": "Um estudo de complexidade parametrizada em edge coloring via Edge Bipartization e Heavy Edges",
+      "data": "27/11/2026",
+      "inicio": "08:00",
+      "duracao": 40,
+      "salaId": "smwmwvhj3fyv",
+      "bancaIds": [
+        "pmx4p8d55i92",
+        "pmx4p8vts43j",
+        "p2"
+      ]
     }
   ],
   "indisponibilidades": [
@@ -612,49 +651,39 @@
   ],
   "log": [
     {
-      "ts": 1796075154941,
+      "ts": 1796129672585,
       "tipo": "professor",
-      "texto": "Professor «Anna Paula de Sousa Parente Rodrigues» cadastrado."
+      "texto": "Professor «Janio Carlos Nascimento Silva» cadastrado."
     },
     {
-      "ts": 1796075167765,
+      "ts": 1796129682985,
       "tipo": "professor",
-      "texto": "Professor «Rafael Lima de Carvalho» cadastrado."
+      "texto": "Professor «Janio Carlos Nascimento Silva» atualizado."
     },
     {
-      "ts": 1796075226185,
+      "ts": 1796129696800,
       "tipo": "professor",
-      "texto": "Professor «Rafael Lima» atualizado."
+      "texto": "Professor «Tanilson Dias dos Santos» cadastrado."
     },
     {
-      "ts": 1796075246917,
+      "ts": 1796129706905,
       "tipo": "professor",
-      "texto": "Professor «Rafael Lima de Carvalho» atualizado."
+      "texto": "Professor «Tanilson Dias dos Santos» atualizado."
     },
     {
-      "ts": 1796075269114,
-      "tipo": "professor",
-      "texto": "Professor «Anna Paula de Sousa Parente Rodrigues» atualizado."
-    },
-    {
-      "ts": 1796075319843,
-      "tipo": "sala",
-      "texto": "Link da sala «Remoto» removido."
-    },
-    {
-      "ts": 1796075383514,
+      "ts": 1796129729558,
       "tipo": "aluno",
-      "texto": "Aluno «Arthur Lima Duarte» cadastrado."
+      "texto": "Aluno «João Vitor Reis Dias» cadastrado."
     },
     {
-      "ts": 1796075419862,
-      "tipo": "defesa",
-      "texto": "Defesa de «Arthur Lima Duarte» (TCC1) em 08/12/2026 às 09:00 por 60 min."
+      "ts": 1796129781161,
+      "tipo": "aluno",
+      "texto": "Aluno «João Vitor Reis Dias» atualizado."
     },
     {
-      "ts": 1796076638173,
+      "ts": 1796129800299,
       "tipo": "defesa",
-      "texto": "Defesa de «Arthur Lima Duarte» (TCC1) em 08/12/2026 às 09:00 por 60 min."
+      "texto": "Defesa de «João Vitor Reis Dias» (TCC2) em 27/11/2026 às 08:00 por 40 min."
     }
   ]
 }
