@@ -1607,18 +1607,23 @@ async function gerarZip(ds, rotulo) {
   const total = ds.length; ds = ds.filter(d => !ehPos(aluno(d.alunoId)));
   if (total && !ds.length) { $("status").textContent = "Atas e fichas por enquanto só para TCC; o período só tem defesas de pós."; return; }
   if (!ds.length) { $("status").textContent = "Nenhuma defesa no período para gerar documentos."; return; }
-  const faltam = [...new Set(ds.flatMap(d => membrosOrdenados(d)))].map(prof).filter(p => !p.trat || !p.grau).map(p => p.nome);
+  // na agenda de um professor (link ?prof=), só a ficha dele e, quando ele orienta, a ata;
+  // na agenda completa, ata e fichas de toda a banca
+  const membros = d => filtroProf ? membrosOrdenados(d).filter(id => id === filtroProf) : membrosOrdenados(d);
+  const comAta = d => !filtroProf || (aluno(d.alunoId) || {}).orientadorId === filtroProf;
+  const faltam = [...new Set(ds.flatMap(membros))].map(prof).filter(p => !p.trat || !p.grau).map(p => p.nome);
   $("status").textContent = "Gerando PDFs..." + (faltam.length ? " Atenção: sem tratamento ou titulação na aba Professores: " + faltam.join(", ") + "." : "");
   try {
     await carregarPdfLib();
     const arqs = [];
     for (const d of ds) {
       const al = aluno(d.alunoId) || { nome: "aluno" }, base = aaaammdd(d.data) + "_" + slug(al.nome);
-      for (const f of d.fases) arqs.push({ nome: base + "_ata_pg" + (f === "TCC2" ? "2" : "1") + ".pdf", dados: await montarAtaPdf(d, f) });
-      for (const id of membrosOrdenados(d)) { const p = prof(id); arqs.push({ nome: base + "_ficha_" + slug(p.nome) + ".pdf", dados: await montarFichaPdf(d, p) }); }
+      if (comAta(d)) for (const f of d.fases) arqs.push({ nome: base + "_ata_pg" + (f === "TCC2" ? "2" : "1") + ".pdf", dados: await montarAtaPdf(d, f) });
+      for (const id of membros(d)) { const p = prof(id); arqs.push({ nome: base + "_ficha_" + slug(p.nome) + ".pdf", dados: await montarFichaPdf(d, p) }); }
     }
+    if (!arqs.length) { $("status").textContent = nomeProf(filtroProf) + " não está na banca de nenhuma dessas defesas, então não há ficha a gerar."; return; }
     const a = document.createElement("a"); a.href = URL.createObjectURL(criarZip(arqs));
-    a.download = "atas_fichas_" + rotulo + ".zip"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    a.download = "atas_fichas_" + (filtroProf ? slug(prof(filtroProf).nome) + "_" : "") + rotulo + ".zip"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     $("status").textContent = "ZIP gerado com " + arqs.length + " PDF(s) de " + ds.length + " defesa(s)." + (faltam.length ? " Sem tratamento ou titulação: " + faltam.join(", ") + " (cadastre na aba Professores)." : "");
   } catch (e) { $("status").textContent = "Erro ao gerar PDFs: " + e.message; console.error(e); }
 }
