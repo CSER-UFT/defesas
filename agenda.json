@@ -2,7 +2,7 @@
   "formato": "agendatcc",
   "schema": 1,
   "nome": "Agenda de TCC",
-  "salvoEm": 1796210057745,
+  "salvoEm": 1796656874216,
   "config": {
     "titulo": "AGENDA DE DEFESAS",
     "subtitulo": "",
@@ -273,6 +273,14 @@
     {
       "id": "amx4p9l3qhig",
       "nome": "João Vitor Reis Dias",
+      "orientadorId": "p2",
+      "coorientadorId": null,
+      "faseManual": "TCC2",
+      "concluido": false
+    },
+    {
+      "id": "amxdf2wh27s4",
+      "nome": "Marcos Gilmário Ferreira Moreira",
       "orientadorId": "p2",
       "coorientadorId": null,
       "faseManual": "TCC2",
@@ -597,6 +605,22 @@
         "pmx4p8vts43j",
         "p2"
       ]
+    },
+    {
+      "id": "dmxdf3xqgtdq",
+      "alunoId": "amxdf2wh27s4",
+      "fases": [
+        "TCC2"
+      ],
+      "titulo": "Sistema Auditável de Regiões Corticais Associadas às Áreas de Brodmann em Ressonância Magnética T1: Avaliação de Viabilidade para Auxílio ao Diagnóstico de TEA",
+      "data": "09/12/2026",
+      "inicio": "09:00",
+      "duracao": 40,
+      "salaId": "smwmwvhj3fyv",
+      "bancaIds": [
+        "p1",
+        "p2"
+      ]
     }
   ],
   "indisponibilidades": [
@@ -652,14 +676,14 @@
   ],
   "log": [
     {
-      "ts": 1796210000227,
-      "tipo": "sala",
-      "texto": "Link da sala «Remoto» atualizado."
+      "ts": 1796656817126,
+      "tipo": "aluno",
+      "texto": "Aluno «Marcos Gilmário Ferreira Moreira» cadastrado."
     },
     {
-      "ts": 1796210026857,
-      "tipo": "sala",
-      "texto": "Link da sala «Remoto» atualizado."
+      "ts": 1796656865417,
+      "tipo": "defesa",
+      "texto": "Defesa de «Marcos Gilmário Ferreira Moreira» (TCC2) em 09/12/2026 às 09:00 por 40 min."
     }
   ]
 }
