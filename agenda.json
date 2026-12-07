@@ -2,7 +2,7 @@
   "formato": "agendatcc",
   "schema": 1,
   "nome": "Agenda de TCC",
-  "salvoEm": 1796656919538,
+  "salvoEm": 1796665902304,
   "config": {
     "titulo": "AGENDA DE DEFESAS",
     "subtitulo": "",
@@ -616,9 +616,10 @@
       "titulo": "Sistema Auditável de Regiões Corticais Associadas às Áreas de Brodmann em Ressonância Magnética T1: Avaliação de Viabilidade para Auxílio ao Diagnóstico de TEA",
       "data": "09/12/2026",
       "inicio": "09:00",
-      "duracao": 40,
+      "duracao": 60,
       "salaId": "smwmwvhj3fyv",
       "bancaIds": [
+        "p3",
         "p1",
         "p2"
       ]
@@ -690,6 +691,16 @@
       "ts": 1796656915300,
       "tipo": "defesa",
       "texto": "Defesa de «Marcos Gilmário Ferreira Moreira» (TCC1 e TCC2) em 09/12/2026 às 09:00 por 40 min."
+    },
+    {
+      "ts": 1796657426901,
+      "tipo": "defesa",
+      "texto": "Defesa de «Marcos Gilmário Ferreira Moreira» (TCC1 e TCC2) em 09/12/2026 às 09:00 por 60 min."
+    },
+    {
+      "ts": 1796665898653,
+      "tipo": "defesa",
+      "texto": "Defesa de «Marcos Gilmário Ferreira Moreira» (TCC1 e TCC2) em 09/12/2026 às 09:00 por 60 min."
     }
   ]
 }
