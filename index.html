@@ -895,11 +895,20 @@ function mostrarPdf() {
   $("fPdfRem").classList.toggle("oculto", !pdfAtual);
 }
 let pastaRepo = null;
+async function pastaValida(h) {
+  try { await h.getFileHandle("index.html"); return true; } catch (e) { return false; }
+}
+async function esquecerPasta() {
+  pastaRepo = null;
+  try { const db = await abrirIdb(); db.transaction("h", "readwrite").objectStore("h").delete("pasta"); } catch (e) {}
+}
 async function obterPasta() {
-  if (pastaRepo && (await pastaRepo.queryPermission({ mode: "readwrite" })) === "granted") return pastaRepo;
-  try { const db = await abrirIdb(); const h = await new Promise(res => { const q = db.transaction("h").objectStore("h").get("pasta"); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); if (h && (await h.requestPermission({ mode: "readwrite" })) === "granted") { pastaRepo = h; return h; } } catch (e) {}
+  if (pastaRepo && (await pastaRepo.queryPermission({ mode: "readwrite" })) === "granted" && await pastaValida(pastaRepo)) return pastaRepo;
+  pastaRepo = null;
+  try { const db = await abrirIdb(); const h = await new Promise(res => { const q = db.transaction("h").objectStore("h").get("pasta"); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); if (h && (await h.requestPermission({ mode: "readwrite" })) === "granted" && await pastaValida(h)) { pastaRepo = h; return h; } } catch (e) {}
+  await esquecerPasta();
   const h = await window.showDirectoryPicker({ id: "agendarepo", mode: "readwrite" });
-  try { await h.getFileHandle("index.html"); } catch (e) { throw new Error("escolha a pasta do repositório da agenda (a que tem o index.html)"); }
+  if (!(await pastaValida(h))) throw new Error("escolha a pasta do repositório da agenda (a que tem o index.html)");
   pastaRepo = h; try { const db = await abrirIdb(); db.transaction("h", "readwrite").objectStore("h").put(h, "pasta"); } catch (e) {}
   return h;
 }
@@ -907,7 +916,7 @@ $("fPdfEsc").onclick = async () => {
   if (!("showDirectoryPicker" in window)) { $("fPdfArq").click(); return; }
   const av = $("fAviso");
   try {
-    if (pastaRepo && (await pastaRepo.queryPermission({ mode: "readwrite" })) === "granted") { $("fPdfArq").click(); return; }
+    if (pastaRepo && (await pastaRepo.queryPermission({ mode: "readwrite" })) === "granted" && await pastaValida(pastaRepo)) { $("fPdfArq").click(); return; }
     await obterPasta();
     av.textContent = "Pasta do repositório definida. Clique em Escolher PDF de novo para selecionar o arquivo."; av.classList.remove("oculto");
   } catch (e) { if (e.name !== "AbortError") { av.textContent = "Não foi possível usar a pasta: " + e.message; av.classList.remove("oculto"); } }
@@ -927,7 +936,13 @@ $("fPdfArq").onchange = async ev => {
       const w = await (await dir.getFileHandle(nome, { create: true })).createWritable(); await w.write(f); await w.close();
       pdfAtual = "trabalhos/" + nome; mostrarPdf();
       av.textContent = "PDF copiado para trabalhos/" + nome + ". Grave a defesa e rode o publicar.sh para enviá-lo."; av.classList.remove("oculto");
-    } catch (e) { if (e.name !== "AbortError") { av.textContent = "Não foi possível gravar o PDF: " + e.message; av.classList.remove("oculto"); } }
+    } catch (e) {
+      if (e.name === "NotFoundError" || e.name === "NotAllowedError" || e.name === "InvalidStateError") {
+        await esquecerPasta();
+        av.textContent = "A pasta do repositório guardada pelo navegador não existe mais ou mudou de lugar. Clique em Escolher PDF de novo e indique a pasta do repositório (a que tem o index.html).";
+        av.classList.remove("oculto");
+      } else if (e.name !== "AbortError") { av.textContent = "Não foi possível gravar o PDF: " + e.message; av.classList.remove("oculto"); }
+    }
   } else {
     const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = nome; a.click();
     pdfAtual = "trabalhos/" + nome; mostrarPdf();
