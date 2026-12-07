@@ -2,7 +2,7 @@
   "formato": "agendatcc",
   "schema": 1,
   "nome": "Agenda de TCC",
-  "salvoEm": 1796665902304,
+  "salvoEm": 1796666472901,
   "config": {
     "titulo": "AGENDA DE DEFESAS",
     "subtitulo": "",
@@ -622,7 +622,8 @@
         "p3",
         "p1",
         "p2"
-      ]
+      ],
+      "pdf": "trabalhos/20261209_marcos_gilmario_ferreira_moreira.pdf"
     }
   ],
   "indisponibilidades": [
@@ -699,6 +700,11 @@
     },
     {
       "ts": 1796665898653,
+      "tipo": "defesa",
+      "texto": "Defesa de «Marcos Gilmário Ferreira Moreira» (TCC1 e TCC2) em 09/12/2026 às 09:00 por 60 min."
+    },
+    {
+      "ts": 1796666469567,
       "tipo": "defesa",
       "texto": "Defesa de «Marcos Gilmário Ferreira Moreira» (TCC1 e TCC2) em 09/12/2026 às 09:00 por 60 min."
     }
