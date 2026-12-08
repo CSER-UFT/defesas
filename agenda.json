@@ -2,7 +2,7 @@
   "formato": "agendatcc",
   "schema": 1,
   "nome": "Agenda de TCC",
-  "salvoEm": 1796731178809,
+  "salvoEm": 1796752435073,
   "config": {
     "titulo": "AGENDA DE DEFESAS",
     "subtitulo": "",
@@ -610,7 +610,6 @@
       "id": "dmxdf3xqgtdq",
       "alunoId": "amxdf2wh27s4",
       "fases": [
-        "TCC1",
         "TCC2"
       ],
       "titulo": "Sistema Auditável de Regiões Corticais Associadas às Áreas de Brodmann em Ressonância Magnética T1: Avaliação de Viabilidade para Auxílio ao Diagnóstico de TEA",
@@ -679,9 +678,9 @@
   ],
   "log": [
     {
-      "ts": 1796731173447,
+      "ts": 1796752432882,
       "tipo": "defesa",
-      "texto": "Defesa de «Arthur Lima Duarte» (TCC1) em 08/12/2026 às 09:00 por 60 min."
+      "texto": "Defesa de «Marcos Gilmário Ferreira Moreira» (TCC2) em 09/12/2026 às 09:00 por 60 min."
     }
   ]
 }
