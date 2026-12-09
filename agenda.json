@@ -2,7 +2,7 @@
   "formato": "agendatcc",
   "schema": 1,
   "nome": "Agenda de TCC",
-  "salvoEm": 1796844721704,
+  "salvoEm": 1796844810977,
   "config": {
     "titulo": "AGENDA DE DEFESAS",
     "subtitulo": "",
@@ -120,7 +120,8 @@
     {
       "id": "smwmwvra0hcv",
       "nome": "Remoto",
-      "curto": "Remoto"
+      "curto": "Remoto",
+      "link": "https://meet.google.com/sps-pwou-xde"
     }
   ],
   "alunos": [
@@ -756,6 +757,11 @@
       "ts": 1796844719518,
       "tipo": "sala",
       "texto": "Link da sala «Remoto» removido."
+    },
+    {
+      "ts": 1796844802402,
+      "tipo": "sala",
+      "texto": "Link da sala «Remoto» atualizado."
     }
   ]
 }
