@@ -2,7 +2,7 @@
   "formato": "agendatcc",
   "schema": 1,
   "nome": "Agenda de TCC",
-  "salvoEm": 1796830087489,
+  "salvoEm": 1796844470431,
   "config": {
     "titulo": "AGENDA DE DEFESAS",
     "subtitulo": "",
@@ -94,6 +94,20 @@
       "curto": "Tanilson",
       "trat": "Prof.",
       "grau": "Dr."
+    },
+    {
+      "id": "pmxgimnw8xon",
+      "nome": "Ary Henrique Morais de Oliveira",
+      "curto": "Ary",
+      "trat": "Prof.",
+      "grau": "Dr."
+    },
+    {
+      "id": "pmxgio8wuz9o",
+      "nome": "Glenda Michele Botelho",
+      "curto": "Glenda",
+      "trat": "Prof.ª",
+      "grau": "Dr.ª"
     }
   ],
   "salas": [
@@ -284,6 +298,14 @@
       "orientadorId": "p2",
       "coorientadorId": null,
       "faseManual": "TCC2",
+      "concluido": false
+    },
+    {
+      "id": "amxginxw3d83",
+      "nome": "José Lucas Carvalho Silva",
+      "orientadorId": "pmwzdg8i579l",
+      "coorientadorId": "pmxgio8wuz9o",
+      "faseManual": null,
       "concluido": false
     }
   ],
@@ -623,6 +645,25 @@
         "p2"
       ],
       "pdf": "trabalhos/20261209_marcos_gilmario_ferreira_moreira.pdf"
+    },
+    {
+      "id": "dmxgiqbrb3w8",
+      "alunoId": "amxginxw3d83",
+      "fases": [
+        "TCC1"
+      ],
+      "titulo": "PREDIÇÃO DE AFINIDADE FÁRMACO-PROTEÍNA COM REDES NEURAIS EM GRAFOS: AVALIAÇÃO DE ADAPTAÇÕES NO RAMO MOLECULAR DO GRAPHDTA NOS CONJUNTOS DAVIS E KIBA",
+      "data": "11/12/2026",
+      "inicio": "09:00",
+      "duracao": 60,
+      "salaId": "smwmwvra0hcv",
+      "bancaIds": [
+        "pmx3srv25gc8",
+        "pmxgimnw8xon",
+        "pmxgio8wuz9o",
+        "pmwzdg8i579l"
+      ],
+      "pdf": "trabalhos/20261211_jose_lucas_carvalho_silva.pdf"
     }
   ],
   "indisponibilidades": [
@@ -678,9 +719,39 @@
   ],
   "log": [
     {
-      "ts": 1796830084422,
+      "ts": 1796844176505,
+      "tipo": "professor",
+      "texto": "Professor «Ary Henrique Morais de Oliveira» cadastrado."
+    },
+    {
+      "ts": 1796844188949,
+      "tipo": "professor",
+      "texto": "Professor «Ary Henrique Morais de Oliveira» atualizado."
+    },
+    {
+      "ts": 1796844236115,
+      "tipo": "aluno",
+      "texto": "Aluno «José Lucas Carvalho Silva» cadastrado."
+    },
+    {
+      "ts": 1796844250398,
+      "tipo": "professor",
+      "texto": "Professor «Glenda Michele Botelho» cadastrado."
+    },
+    {
+      "ts": 1796844259658,
+      "tipo": "professor",
+      "texto": "Professor «Glenda Michele Botelho» atualizado."
+    },
+    {
+      "ts": 1796844291564,
+      "tipo": "aluno",
+      "texto": "Aluno «José Lucas Carvalho Silva» atualizado."
+    },
+    {
+      "ts": 1796844347399,
       "tipo": "defesa",
-      "texto": "Defesa de «Marcos Gilmário Ferreira Moreira» (TCC2) em 09/12/2026 às 09:00 por 60 min."
+      "texto": "Defesa de «José Lucas Carvalho Silva» (TCC1) em 11/12/2026 às 09:00 por 60 min."
     }
   ]
 }
