@@ -2,7 +2,7 @@
   "formato": "agendatcc",
   "schema": 1,
   "nome": "Agenda de TCC",
-  "salvoEm": 1796844470431,
+  "salvoEm": 1796844721704,
   "config": {
     "titulo": "AGENDA DE DEFESAS",
     "subtitulo": "",
@@ -120,8 +120,7 @@
     {
       "id": "smwmwvra0hcv",
       "nome": "Remoto",
-      "curto": "Remoto",
-      "link": "https://meet.google.com/mor-sgdv-vur"
+      "curto": "Remoto"
     }
   ],
   "alunos": [
@@ -752,6 +751,11 @@
       "ts": 1796844347399,
       "tipo": "defesa",
       "texto": "Defesa de «José Lucas Carvalho Silva» (TCC1) em 11/12/2026 às 09:00 por 60 min."
+    },
+    {
+      "ts": 1796844719518,
+      "tipo": "sala",
+      "texto": "Link da sala «Remoto» removido."
     }
   ]
 }
