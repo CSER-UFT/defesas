@@ -2,7 +2,7 @@
   "formato": "agendatcc",
   "schema": 1,
   "nome": "Agenda de TCC",
-  "salvoEm": 1796844810977,
+  "salvoEm": 1797007412142,
   "config": {
     "titulo": "AGENDA DE DEFESAS",
     "subtitulo": "",
@@ -254,7 +254,7 @@
     },
     {
       "id": "amwzdi7ctmz",
-      "nome": "Laura Barbosa Henrique Desenhando",
+      "nome": "Laura Barbosa Henrique",
       "orientadorId": "p3",
       "coorientadorId": null,
       "faseManual": null,
@@ -719,49 +719,9 @@
   ],
   "log": [
     {
-      "ts": 1796844176505,
-      "tipo": "professor",
-      "texto": "Professor «Ary Henrique Morais de Oliveira» cadastrado."
-    },
-    {
-      "ts": 1796844188949,
-      "tipo": "professor",
-      "texto": "Professor «Ary Henrique Morais de Oliveira» atualizado."
-    },
-    {
-      "ts": 1796844236115,
+      "ts": 1797007408434,
       "tipo": "aluno",
-      "texto": "Aluno «José Lucas Carvalho Silva» cadastrado."
-    },
-    {
-      "ts": 1796844250398,
-      "tipo": "professor",
-      "texto": "Professor «Glenda Michele Botelho» cadastrado."
-    },
-    {
-      "ts": 1796844259658,
-      "tipo": "professor",
-      "texto": "Professor «Glenda Michele Botelho» atualizado."
-    },
-    {
-      "ts": 1796844291564,
-      "tipo": "aluno",
-      "texto": "Aluno «José Lucas Carvalho Silva» atualizado."
-    },
-    {
-      "ts": 1796844347399,
-      "tipo": "defesa",
-      "texto": "Defesa de «José Lucas Carvalho Silva» (TCC1) em 11/12/2026 às 09:00 por 60 min."
-    },
-    {
-      "ts": 1796844719518,
-      "tipo": "sala",
-      "texto": "Link da sala «Remoto» removido."
-    },
-    {
-      "ts": 1796844802402,
-      "tipo": "sala",
-      "texto": "Link da sala «Remoto» atualizado."
+      "texto": "Aluno «Laura Barbosa Henrique» atualizado."
     }
   ]
 }
